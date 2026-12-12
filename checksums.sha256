@@ -1,7 +1,7 @@
 # StudioShellTools — Android ARM64 CLI tools for MobileStudio Shell
 # Format: <sha256>  <tool>-android-arm64.tar.gz
 a658fb8a856af2720e2252fa18e993bec76676e2e91e25e1c53e0b4075586552  git-android-arm64.tar.gz
-706f30c78f74d4eb7f32dfcf17f1986a09ebad15a7c944fe15206a1b9b7b986c  curl-android-arm64.tar.gz
+8eeae446c824fa0bbc070fe1c384d467ceebebf4e8b2fb07711667a046ec6e19  curl-android-arm64.tar.gz
 7da38f3dc42982390b9dcefc97d4c7111196202d0a484b6826c37356863befa9  wget-android-arm64.tar.gz
 ceaf3d28f50c65ad1bcae7d49f51129a203f5800c6426f81f0d3c39984ef7348  tar-android-arm64.tar.gz
 e08a81614b7670b2bc6803264591a29d4f79e6d41ee66a2e3eac4c3e0d25dc60  grep-android-arm64.tar.gz

@@ -142,10 +142,20 @@ build_openssl() {
     local dir="$SRC/openssl-3.3.2"
     [ -d "$dir" ] || { echo "skip openssl (missing $dir)"; return 1; }
     ( cd "$dir"
-      ./Configure android-aarch64 no-shared no-tests no-asm \
-        -D__ANDROID_API__="$API" --prefix="$STAGE/deps" --openssldir="$STAGE/deps" \
-        --cross-compile-prefix="$TOOL_PREFIX/llvm-" \
-        CFLAGS="-O2 -fPIC" >/dev/null
+      # Modern NDKs: android64-aarch64 is the real target (android-aarch64 is
+      # only a template), CFLAGS must come from the environment (Configure
+      # rejects mixing env + command-line make variables), and the NDK bin
+      # dir must be on PATH so Configure finds its clang driver. The sed
+      # fixes the generated Makefile CC (OpenSSL derives
+      # CC=$(CROSS_COMPILE)<api>-clang with an empty CROSS_COMPILE here).
+      export PATH="$TOOL_PREFIX:$PATH"
+      env -u CPPFLAGS -u CPPDEFINES -u CXXFLAGS -u LDFLAGS -u CC -u AR -u RANLIB \
+        ANDROID_NDK_ROOT="$NDK" CFLAGS="-O2 -fPIC" \
+        ./Configure android64-aarch64 no-shared no-tests no-asm \
+        -D__ANDROID_API__="$API" --prefix="$STAGE/deps" --openssldir="$STAGE/deps" >/dev/null
+      sed -i "s|^CC=.*|CC=$TOOL_PREFIX/aarch64-linux-android$API-clang|" Makefile
+      sed -i "s|^CXX=.*|CXX=$TOOL_PREFIX/aarch64-linux-android$API-clang++|" Makefile
+      sed -i "s|^AR=.*|AR=$TOOL_PREFIX/llvm-ar|" Makefile
       make -j"$(nproc)" >/dev/null
       make install_sw >/dev/null )
 }
